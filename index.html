@@ -1,0 +1,119 @@
+<!DOCTYPE  html>
+
+<html>
+<head>
+	<style>
+	body {
+	  background-color: #FAF9F6;
+	  overflow: hidden;
+	  font-family: Georgia, serif;
+	}
+	.columns {
+    display: grid;
+    grid-template-columns: 1.5fr 2fr 0.5fr;
+    min-height: 100dvh;
+    gap: 40px;
+  }
+  .column1 {
+    display: flex;
+    align-items: center;
+    justify-content: right;
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .row {
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    width: 100%;
+    gap: 60px;
+  }
+  .name {
+    font-size: 8rem;
+    font-weight: thin;
+    margin: 0;
+  }
+  .link {
+    color: black;
+    font-size: 1.25rem;
+    text-decoration: none;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .column2 {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .title {
+    font-size: 2rem;
+    font-weight: thin;
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    height: 800px;
+    overflow-y: auto;
+    gap: 20px;
+    scrollbar-color: #E0D9D6 #FAF9F6;
+  }
+  .item {
+    border-left-style: solid;
+    border-width: 2px;
+    border-left-color: #E0D9D6;
+    height: 120px;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 10px;
+  }
+  .itemtitle {
+    color: black;
+    text-decoration: none;
+    font-size: 1.25rem;
+  }
+  .itemtitle:hover {
+    text-decoration: underline;
+  }
+	</style>
+</head>
+<body>
+  <div class="columns">
+    <div class="column1">
+      <div class="stack">
+        <p class="name">Brian Xu</p>
+        <div class="row">
+          <a class="link" href="cv.pdf">CV</a>
+          <a class="link" href="https://github.com/br-xu">GitHub</a>
+          <a class="link" href="https://www.linkedin.com/in/brian-xu-135998288/">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="column2">
+      <p class="title">Papers, discussions, and interests</p>
+      <div class="items">
+        <div class="item">
+          <a class="itemtitle" href="items/isobaricity.pdf">Isobaricity of the multivariable resultant with degree 2</a>
+          <p>A paper submitted to accompany a final presentation for an introduction to mathematics research class. The course itself was a ton of fun, covering notions in algebra, elimination theory, and other topics not commonly taught in undergrad.</p>
+        </div>
+        <div class="item">
+          <a class="itemtitle" href="items/lightsout.pdf">Unsolveable states of the game Lights Out</a>
+          <p>Another term paper for an abstract algebra class. This was an analysis of the game Lights Out using group theory, and we actually made and presented a working demo of the game, which was pretty fun.</p>
+        </div>
+        <div class="item">
+          <a class="itemtitle" href="items/nlp.pdf">Benchmarking general LLMs on detecting hate speech</a>
+          <p>A term paper for a natural language processing class. Quite old, and LLMs have improved drastically since this paper was written.</p>
+        </div>
+        <div class="item">
+          <a class="itemtitle" href="items/a_blog.html">A blog of some sort</a>
+          <p>Hello! Not quite sure what to call this yet, but I will be posting papers, discussions, and any interests I may have at the time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
