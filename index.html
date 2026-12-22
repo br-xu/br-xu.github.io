@@ -7,12 +7,27 @@
 	  background-color: #FAF9F6;
 	  overflow: hidden;
 	  font-family: Georgia, serif;
+	  color: black;
 	}
+	header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  button {
+    background: none;
+    border: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+	
 	.columns {
     display: grid;
-    grid-template-columns: 1.5fr 2fr 0.5fr;
+    grid-template-columns: 2fr 2fr 0.5fr;
     min-height: 100dvh;
-    gap: 40px;
+    gap: 100px;
   }
   .column1 {
     display: flex;
@@ -33,13 +48,10 @@
   }
   .name {
     font-size: 8rem;
-    font-weight: thin;
     margin: 0;
   }
   .link {
-    color: black;
     font-size: 1.25rem;
-    text-decoration: none;
   }
   .link:hover {
     text-decoration: underline;
@@ -51,7 +63,6 @@
   }
   .title {
     font-size: 2rem;
-    font-weight: thin;
   }
   .items {
     display: flex;
@@ -72,16 +83,60 @@
     padding-top: 10px;
   }
   .itemtitle {
-    color: black;
-    text-decoration: none;
     font-size: 1.25rem;
   }
   .itemtitle:hover {
     text-decoration: underline;
   }
+  .mode {
+    font-size: 2rem;
+    color: inherit;
+  }
 	</style>
 </head>
 <body>
+  <header style="justify-content:center">
+    <button class="mode" onclick="setTime(this)">&#9788;</button>
+    <script>
+      let time = "day";
+    
+      function setTime(button){
+        if (time === "day") {
+          button.textContent = "☾";
+          document.body.style.backgroundColor = "black";
+          document.body.style.color = "white";
+          document.body.style.fontFamily = "Courier, monospace";
+          document.body.style.letterSpacing = "-0.1em";
+          time = "night";
+        } else {
+          button.textContent = "☼";
+          document.body.style.backgroundColor = "#FAF9F6";
+          document.body.style.color = "black";
+          document.body.style.fontFamily = "Georgia, serif";
+          document.body.style.letterSpacing = "normal";
+          time = "day";
+        }
+        
+        const links = document.querySelectorAll('a[href*="html"]');
+
+        links.forEach(link => {
+          const url = new URL(link.href);
+          url.searchParams.set('time', time);
+          link.href = url.toString();
+        });
+      }
+      
+      window.addEventListener('DOMContentLoaded', () => {
+        const params = new URLSearchParams(window.location.search);
+        const paramTime = params.get('time');
+        const button = document.querySelector('.mode');
+
+        if (paramTime === "night") {
+          setTime(button);
+        }
+      });
+    </script>
+  </header>
   <div class="columns">
     <div class="column1">
       <div class="stack">
